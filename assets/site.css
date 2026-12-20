@@ -53,7 +53,8 @@ a {
 }
 a:hover,
 button:hover,
-.project:hover h3 {
+.project:hover h3,
+.article-link:hover h3 {
   color: var(--accent);
 }
 a:focus-visible,
@@ -225,6 +226,7 @@ h3 {
   font-size: 14px;
 }
 .project,
+.article-link,
 #education .role,
 .employer {
   display: grid;
@@ -236,6 +238,19 @@ h3 {
 .project {
   grid-template-columns: auto 1fr 150px auto;
 }
+.article-link {
+  grid-template-columns: 120px 1fr auto;
+  padding: 21px 0;
+}
+.article-link time {
+  color: var(--muted);
+  font: 13px/1.6 Plex, monospace;
+}
+.article-link h3 {
+  font-size: 17px;
+  font-weight: 650;
+}
+.article-link .arrow,
 .project .arrow {
   width: 19px;
   height: 19px;
@@ -250,6 +265,7 @@ h3 {
   stroke: #233d3a;
   stroke-width: 2;
 }
+.article-link:hover .arrow,
 .project:hover .arrow {
   color: var(--accent);
 }
@@ -275,8 +291,25 @@ section > h2 {
   grid-template-columns: 1fr auto;
   gap: 0 18px;
 }
-.role p {
+.role p,
+.highlights {
   grid-column: 1/-1;
+  max-width: 85ch;
+}
+.highlights {
+  padding-left: 1.2em;
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: var(--text);
+  list-style: disc;
+}
+.highlights li {
+  margin-top: 6px;
+  padding-left: 3px;
+}
+.highlights li::marker {
+  color: var(--accent);
 }
 .employer {
   gap: 12px;
@@ -448,7 +481,22 @@ footer {
   .project p {
     margin-right: -24px;
   }
-  section p {
+  .article-link {
+    grid-template-columns: 1fr auto;
+    gap: 4px 12px;
+    padding: 18px 0;
+  }
+  .article-link h3 {
+    grid-column: 1;
+    font-size: 16px;
+  }
+  .article-link .arrow {
+    grid-row: 1 / span 2;
+    grid-column: 2;
+    width: 16px;
+  }
+  section p,
+  .highlights {
     font-size: 15px;
   }
   .role,
@@ -471,6 +519,10 @@ footer {
   }
 }
 @media (max-width: 374px) {
+  nav {
+    gap: 10px;
+    font-size: 12px;
+  }
   body {
     padding: 0 14px;
   }

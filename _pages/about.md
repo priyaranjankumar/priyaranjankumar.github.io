@@ -9,9 +9,9 @@ profile:
 ---
 
 <div class="intro" markdown="1">
-I build backend services in Python and run them on Linux. I use Kafka for messaging and Elasticsearch for search. I also work on deployment automation and troubleshooting across cloud and on-premises environments.
+I work mostly with Python, Kafka and Elasticsearch on Linux. The part I enjoy most is getting software running in a customer’s environment and figuring out what went wrong when it breaks.
 
-At home, I run a small Proxmox lab and write tools for Linux. I also keep a collection of [programming wallpapers](https://github.com/priyaranjankumar/Cool-Programming-Wallpapers).
+At home, I run a small Proxmox lab and write tools for it. I also keep a collection of [programming wallpapers](https://github.com/priyaranjankumar/Cool-Programming-Wallpapers).
 
 <div class="links">
   <a href="https://github.com/{{ site.data.socials.github_username }}">GitHub {% include arrow.liquid %}</a>
@@ -21,6 +21,7 @@ At home, I run a small Proxmox lab and write tools for Linux. I also keep a coll
 </div>
 
 {% include projects.liquid %}
+{% include blog.liquid %}
 
 <section id="experience" aria-labelledby="work-title">
   <h2 id="work-title">Experience</h2>
@@ -34,6 +35,13 @@ At home, I run a small Proxmox lab and write tools for Linux. I also keep a coll
             <h4>{{ role.title }}</h4>
             <span class="dates">{{ role.dates }}</span>
             {% if role.description %}<p>{{ role.description }}</p>{% endif %}
+            {% if role.highlights %}
+              <ul class="highlights">
+                {% for item in role.highlights %}
+                  <li>{{ item | escape }}</li>
+                {% endfor %}
+              </ul>
+            {% endif %}
           </li>
         {% endfor %}
       </ol>

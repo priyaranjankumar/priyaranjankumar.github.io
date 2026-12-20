@@ -13,3 +13,13 @@
   description: A GNOME Shell extension that opens each new application in its own workspace.
   tools: JavaScript, GNOME
   icon: workspaces
+- name: Touchégg configuration
+  repo: touchegg.conf
+  description: I swipe left or right with three fingers to tile windows and with four to switch desktops.
+  tools: XML, Linux
+  icon: touchpad
+- name: m920q-fanctl
+  repo: m920q-fanctl
+  description: A Linux command-line tool for checking and adjusting the fan speed on a Lenovo ThinkCentre M920q.
+  tools: C, Linux
+  icon: fan

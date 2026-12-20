@@ -1,11 +1,20 @@
 - company: ACL Digital
   title: Lead Software Engineer
   dates: Apr 2026 – present
-  description: I moved the build and installation process to RHEL 9, added single sign-on and set up a deployment split between AWS and a customer’s own network. I’m now working on a Freshservice integration for Resolve’s automation platform.
+  description: I work on Network Discovery, a product that helps customers find and monitor their IT infrastructure.
+  highlights:
+    - Moved the build and installation process from RHEL 7 and 8 to RHEL 9.
+    - Deployed part of the system in AWS and the rest on a customer’s own network.
+    - Added single sign-on so customers could use their existing company accounts.
+    - I’m currently integrating Freshservice with Resolve’s automation platform.
 - company: ACL Digital
   title: Senior Software Development Engineer
   dates: Feb 2025 – Apr 2026
-  description: I investigated customer issues with Kafka, Elasticsearch and data sync. One fix stopped rebuilt virtual machines from being matched to their old records.
+  description: I handled customer escalations involving Kafka, Elasticsearch and data sync.
+  highlights:
+    - Traced a bug that linked rebuilt virtual machines to their old records and shipped a patch to the customer.
+    - Got a customer’s Elasticsearch server running again after thousands of old indices had accumulated.
+    - Migrated a set of Elasticsearch indices to the new core service.
 - company: Infosys
   title: Senior Associate Consultant
   dates: Jul 2024 – Feb 2025
@@ -13,10 +22,11 @@
 - company: Capgemini
   title: Senior Software Engineer
   dates: Jul 2022 – Jul 2024
-  description: I set up a development pipeline and wrote scripts to automate routine tasks for developers and testers.
+  description: I set up a development pipeline, wrote scripts for the development and QA teams, and documented the steps for routine tasks.
 - company: Capgemini
   title: Software Engineer
   dates: Apr 2021 – Jul 2022
+  description: I added features, fixed bugs and automated recurring tasks.
 - company: Technovert
   title: Software Engineer Intern
   dates: Aug 2019 – Dec 2019

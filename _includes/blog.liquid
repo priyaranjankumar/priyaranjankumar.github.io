@@ -1,0 +1,13 @@
+<section id="blog" aria-labelledby="blog-title">
+  <div class="section-heading">
+    <h2 id="blog-title">Blog</h2>
+    <a href="https://dev.to/priyaranjankumar">DEV profile {% include arrow.liquid %}</a>
+  </div>
+  {% for post in site.data.posts %}
+    <a class="article-link" href="{{ post.url | escape }}">
+      <time datetime="{{ post.date }}">{{ post.date | date: "%d %b %Y" }}</time>
+      <h3>{{ post.title | escape }}</h3>
+      {% include arrow.liquid %}
+    </a>
+  {% endfor %}
+</section>

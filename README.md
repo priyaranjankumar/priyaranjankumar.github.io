@@ -2,7 +2,7 @@
 
 [My portfolio](https://priyaranjankumar.github.io/) uses [al-folio](https://github.com/alshedivat/al-folio/tree/142556330922005ac11aa0ac888a13fcf8afd92f) and Jekyll. It uses the core About layout, custom includes and a small set of local assets.
 
-Edit the introduction in `_pages/about.md`, work history in `_data/experience.yml`, the project list in `_data/projects.yml` and social accounts in `_data/socials.yml`.
+Edit the introduction in `_pages/about.md`, work history in `_data/experience.yml`, the project list in `_data/projects.yml`, blog links in `_data/posts.yml` and social accounts in `_data/socials.yml`.
 
 ## Local preview
 

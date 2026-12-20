@@ -1,0 +1,42 @@
+title: blank
+first_name: Priya
+middle_name: Ranjan
+last_name: Kumar
+lang: en
+description: Priya Ranjan Kumar, a software engineer in India working on software deployments, backend services and tools for a home lab.
+url: https://priyaranjankumar.github.io
+baseurl: ""
+serve_og_meta: true
+serve_schema_org: true
+theme: al_folio_core
+plugins:
+  - al_folio_core
+  - jekyll-socials
+include: [_pages]
+exclude: [README.md, LICENSE, Gemfile, Gemfile.lock, vendor]
+max_width: 1000px
+al_folio:
+  api_version: 1
+  style_engine: tailwind
+  tailwind:
+    version: 4.1.18
+    preflight: false
+    css_entry: assets/tailwind/app.css
+  distill:
+    engine: distillpub-template
+    source: al-org-dev/distill-template#al-folio
+    allow_remote_loader: false
+  features:
+    cv:
+      enabled: false
+    distill:
+      enabled: false
+  compat:
+    bootstrap:
+      enabled: false
+      support_window: v1.0-v1.2
+      deprecates_in: v1.3
+      removed_in: v2.0
+  upgrade:
+    channel: stable
+    auto_apply_safe_fixes: false

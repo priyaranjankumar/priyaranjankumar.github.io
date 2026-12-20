@@ -1,0 +1,20 @@
+- name: Expensy
+  repo: expensy
+  description: A personal expense tracker with monthly budgets and an MCP interface for logging purchases.
+  tools: FastAPI, React
+  icon: wallet
+- name: homelab-cli
+  repo: homelab-cli
+  description: A command-line tool for checking storage, containers and bind mounts on a Proxmox host.
+  tools: Bash, Proxmox
+  icon: terminal
+- name: m920q-fanctl
+  repo: m920q-fanctl
+  description: A small Linux utility for reading and adjusting the fan speed on a Lenovo ThinkCentre M920q.
+  tools: C, Linux
+  icon: fan
+- name: Linkly
+  repo: linkly
+  description: A URL shortener that generates QR codes and keeps a count of visits to each link.
+  tools: FastAPI, Redis
+  icon: link

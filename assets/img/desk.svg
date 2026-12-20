@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 400 320">
+  <title>A small home lab</title>
+  <defs>
+    <pattern id="vents" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M1 0v5" stroke="#465558" stroke-width="2"/></pattern>
+    <pattern id="scan" width="3" height="3" patternUnits="userSpaceOnUse"><path d="M0 1h3" stroke="#a2fbdb" opacity=".09"/></pattern>
+    <pattern id="keys" width="11" height="9" patternUnits="userSpaceOnUse">
+      <rect x=".7" y="1" width="9" height="7.5" rx="1" fill="#999c91" stroke="#343e40" stroke-width="1"/>
+      <rect x=".7" y=".2" width="9" height="6" rx="1" fill="#fffae9" stroke="#343e40" stroke-width="1"/>
+    </pattern>
+    <g id="box">
+      <path d="m0 0 64-29 103 21v25l-64 29L0 25z" fill="#b6c0b8"/>
+      <path d="m0 0 64-29 103 21-64 29z" fill="#e7e7d9"/>
+      <path d="m0 0 103 21v25L0 25z" fill="#384549"/>
+      <g transform="matrix(1 .204 0 1 0 0)">
+        <rect x="6" y="6" width="48" height="13" fill="url(#vents)" stroke="none"/>
+        <path stroke="#172628" stroke-width="1" d="M6 7h48M6 10h48M6 13h48M6 16h48M6 19h48"/>
+        <path stroke="#b5c2be" d="M62 10h9m-9 5h9"/>
+        <circle cx="81" cy="13" r="2" fill="#ffa479" stroke="none"/>
+        <circle cx="93" cy="13" r="4" fill="#77eac4"/>
+      </g>
+      <path d="m109 24 28-13v10l-28 13z" fill="url(#vents)" stroke="none"/>
+    </g>
+  </defs>
+  <g stroke="#263638" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#81bda9" opacity=".2" stroke="none" d="M12 217 195 136l196 75-80 38-55 5-103 54L6 270l58-32z"/>
+    <path fill="none" d="M80 194c-54-6-92 22-45 30s33 33 12 34M209 167c43 15 59-76 117-39 30 19-50 19-13 50" stroke-width="3"/>
+    <use xlink:href="#box" x="218" y="188"/>
+    <use xlink:href="#box" x="218" y="160"/>
+    <path d="m223 162 53-24 95 19-53 24z" fill="#87948f" stroke="none" opacity=".4"/>
+    <!-- Ceramic pot and leaves -->
+    <g transform="translate(308 124)">
+      <ellipse cx="1" cy="27" rx="28" ry="8" fill="#9ca79f" stroke="none"/>
+      <path fill="#eaa275" d="M-23-2h46l-5 29c-6 8-30 8-36 0z"/>
+      <path fill="#bd704e" stroke="none" d="m10 4 12-3-5 25-9 5z"/>
+      <path fill="#ffc69a" d="M-26-6h52v9c-6 9-46 9-52 0z"/>
+      <ellipse cy="-6" rx="26" ry="8" fill="#86573e"/>
+      <path fill="#46836e" d="M-4-5q-30-11-33-44Q-8-44-4-5M4-8Q-1-47 22-64 34-34 4-8"/>
+      <path fill="#88ceb1" d="M-3-6Q-26-37-12-77 14-60 3-6M4-5Q12-37 43-39 39-10 4-5"/>
+      <path fill="#60b695" d="M0-4Q-31 0-45-23-18-30 0-4"/>
+      <path fill="none" stroke-width="1.5" d="m1-5-11-54M4-5l25-25M0-4l-30-15M3-6l13-39"/>
+    </g>
+    <!-- Terminal -->
+    <path fill="#b8b9ae" d="m66 167 60-35 116 22v39l-65 36-111-23z"/>
+    <path fill="#fff6df" d="m66 167 111 22v40L66 206z"/>
+    <path fill="#465453" d="m80 183 46 9v5l-46-9z"/>
+    <path stroke="#5c746e" d="m187 193 38-21m-38 26 38-21m-38 26 38-21"/>
+    <path fill="#71d9af" d="m151 197 14 3v10l-14-3z"/>
+    <path fill="#c3c5b9" d="m52 51 62-29q5-3 13-1l112 20q10 2 10 15v96q0 8-8 12l-57 29z"/>
+    <path fill="#fff8e7" d="m53 49 61-27q5-3 13-1l112 20q6 1 8 6l-62 30z"/>
+    <path fill="#e8e4d3" d="M45 60q0-14 15-11l119 23q12 2 12 16v95q0 15-14 12L57 171q-12-2-12-15z"/>
+    <path fill="#929a92" stroke="none" d="m200 89 39-19v37l-39 19z"/>
+    <path stroke="#435253" d="m201 94 37-18m-37 24 37-18m-37 24 37-18m-37 24 37-18m-37 24 37-18"/>
+    <g transform="matrix(1 .197 0 1 55 60)">
+      <rect width="125" height="91" rx="9" fill="#a5aca1"/>
+      <rect x="6" y="5" width="114" height="81" rx="9" fill="#183233"/>
+      <rect x="7" y="6" width="112" height="79" rx="9" fill="url(#scan)" stroke="none"/>
+      <path fill="#92f5ce" stroke="none" d="M42 23h8v16h-8zm16 0h8v16h-8zm16 0h8v16h-8zM50 39h24v8H50zm-8 8h8v16h-8zm16 0h8v16h-8zm16 0h8v16h-8z"/>
+      <path stroke="#80e9bd" d="m17 64 5 4-5 4m9 0h7"/>
+      <path d="M3 101h22m-22 5h22m68-3h8"/>
+      <circle cx="116" cy="103" r="4" fill="#fb9763"/>
+    </g>
+    <!-- Keyboard -->
+    <path fill="#a9aca1" d="m24 255 59-28 139 29v10l-59 29-139-30z"/>
+    <path fill="#eeeada" d="m24 255 59-28 139 29-59 29z"/>
+    <g transform="matrix(.98 .21 -1.17 .57 84 231)">
+      <rect width="132" height="36" fill="url(#keys)" stroke="none"/>
+      <path fill="#ff9c70" stroke-width="1.2" d="M1 0h9v7H1z"/>
+      <rect x="33" y="27" width="66" height="8" rx="1" fill="#81d6b6" stroke-width="1.2"/>
+    </g>
+    <path fill="none" stroke="#57a98e" stroke-width="3" d="M44 14v18m-9-9h18M17 106v12m-6-6h12M366 102v14m-7-7h14"/>
+  </g>
+</svg>

@@ -6,7 +6,6 @@
     - Moved the build and installation process from RHEL 7 and 8 to RHEL 9.
     - Deployed part of the system in AWS and the rest on a customer’s own network.
     - Added single sign-on so customers could use their existing company accounts.
-    - I’m currently integrating Freshservice with Resolve’s automation platform.
 - company: ACL Digital
   title: Senior Software Development Engineer
   dates: Feb 2025 – Apr 2026

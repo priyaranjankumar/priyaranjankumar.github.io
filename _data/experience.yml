@@ -1,0 +1,22 @@
+- company: ACL Digital
+  title: Lead Software Engineer
+  dates: Apr 2026 – present
+  description: I moved the build and installation process to RHEL 9, added single sign-on and set up a deployment split between AWS and a customer’s own network. I’m now working on a Freshservice integration for Resolve’s automation platform.
+- company: ACL Digital
+  title: Senior Software Development Engineer
+  dates: Feb 2025 – Apr 2026
+  description: I investigated customer issues with Kafka, Elasticsearch and data sync. One fix stopped rebuilt virtual machines from being matched to their old records.
+- company: Infosys
+  title: Senior Associate Consultant
+  dates: Jul 2024 – Feb 2025
+  description: I worked on a financial services platform.
+- company: Capgemini
+  title: Senior Software Engineer
+  dates: Jul 2022 – Jul 2024
+  description: I set up a development pipeline and wrote scripts to automate routine tasks for developers and testers.
+- company: Capgemini
+  title: Software Engineer
+  dates: Apr 2021 – Jul 2022
+- company: Technovert
+  title: Software Engineer Intern
+  dates: Aug 2019 – Dec 2019

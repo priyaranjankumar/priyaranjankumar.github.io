@@ -1,15 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg">
-  <symbol id="wallet" viewBox="0 0 24 24">
-    <path d="M19 8V5a1 1 0 0 0-1.2-1L5 6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9a1 1 0 0 0-1-1H5a2 2 0 0 1-1.7-1"/><path d="M21 12h-5a2 2 0 0 0 0 4h5"/>
-  </symbol>
   <symbol id="terminal" viewBox="0 0 24 24">
     <rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="m6 9 3 3-3 3m6 0h5"/>
   </symbol>
-  <symbol id="fan" viewBox="0 0 24 24">
-    <circle cx="12" cy="12" r="2"/>
-    <path d="M10 11C5 8 8 2 12 2c5 0-1 4 1 8M13 10c3-5 9-2 9 2 0 5-4-1-8 1M14 13c5 3 2 9-2 9-5 0 1-4-1-8M11 14c-3 5-9 2-9-2 0-5 4 1 8-1"/>
+  <symbol id="download" viewBox="0 0 24 24">
+    <path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/>
   </symbol>
-  <symbol id="link" viewBox="0 0 24 24">
-    <path d="m10 7 2.5-2.5a5 5 0 0 1 7 7L17 14M7 10l-2.5 2.5a5 5 0 0 0 7 7L14 17m-6-1 8-8"/>
+  <symbol id="workspaces" viewBox="0 0 24 24">
+    <rect x="3" y="3" width="14" height="13" rx="2"/><path d="M3 7h14m4 1v11a2 2 0 0 1-2 2H8"/>
   </symbol>
 </svg>

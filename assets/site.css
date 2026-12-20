@@ -260,8 +260,7 @@ section p {
   margin-top: 5px;
 }
 .tools,
-.dates,
-time {
+.dates {
   color: var(--muted);
   font:
     13px/1.6 Plex,
@@ -284,9 +283,13 @@ section > h2 {
   font-size: 16px;
   margin-left: 12px;
 }
-#education h3 {
-  border-top: 1px solid var(--border);
-  padding-top: 25px;
+.intro p a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.intro p a:hover {
+  text-decoration-thickness: 2px;
 }
 footer {
   margin-top: 80px;
@@ -404,8 +407,7 @@ footer {
     display: block;
     margin: 4px 0 0;
   }
-  .dates,
-  time {
+  .dates {
     text-align: left;
   }
   footer {
@@ -424,11 +426,4 @@ footer {
   footer {
     font-size: 11px;
   }
-}
-code {
-  font:
-    0.87em Plex,
-    monospace;
-  color: var(--accent);
-  white-space: nowrap;
 }

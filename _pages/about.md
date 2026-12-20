@@ -9,7 +9,7 @@ profile:
 ---
 
 <div class="intro" markdown="1">
-I work on software that helps teams discover and monitor devices on their networks. I use Python, Kafka, Elasticsearch and Linux. I especially enjoy figuring out why something works in one environment and fails in another.
+I build backend services in Python and run them on Linux. I use Kafka for messaging and Elasticsearch for search. I also work on deployment automation and troubleshooting across cloud and on-premises environments.
 
 At home, I run a small Proxmox lab and write tools for Linux. I also keep a collection of [programming wallpapers](https://github.com/priyaranjankumar/Cool-Programming-Wallpapers).
 
@@ -24,13 +24,29 @@ At home, I run a small Proxmox lab and write tools for Linux. I also keep a coll
 
 <section id="experience" aria-labelledby="work-title">
   <h2 id="work-title">Experience</h2>
-  {% for role in site.data.experience %}
-    <div class="role">
-      <h3>{{ role.company }} <span>{{ role.title }}</span></h3>
-      <span class="dates">{{ role.dates }}</span>
-      {% if role.description %}<p>{{ role.description }}</p>{% endif %}
+  {% assign employers = site.data.experience | group_by: "company" %}
+  {% for employer in employers %}
+    <div class="employer">
+      <h3>{{ employer.name }}</h3>
+      <ol class="roles">
+        {% for role in employer.items %}
+          <li class="role">
+            <h4>{{ role.title }}</h4>
+            <span class="dates">{{ role.dates }}</span>
+            {% if role.description %}<p>{{ role.description }}</p>{% endif %}
+          </li>
+        {% endfor %}
+      </ol>
     </div>
   {% endfor %}
+</section>
+
+<section id="certifications" aria-labelledby="certifications-title">
+  <h2 id="certifications-title">Certifications</h2>
+  <ul class="certificates">
+    <li>Microsoft Certified: Azure AI Fundamentals</li>
+    <li>Microsoft Certified: Azure Fundamentals</li>
+  </ul>
 </section>
 
 <section id="education" aria-labelledby="education-title">

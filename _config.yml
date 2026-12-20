@@ -3,7 +3,7 @@ first_name: Priya
 middle_name: Ranjan
 last_name: Kumar
 lang: en
-description: Priya Ranjan Kumar, a backend engineer in Pune, India. I work on network discovery and monitoring software and build Linux tools for my home lab.
+description: Priya Ranjan Kumar, a backend engineer in Pune, India. I build backend services with Python, Kafka and Elasticsearch on Linux.
 url: https://priyaranjankumar.github.io
 baseurl: ""
 serve_og_meta: true

@@ -42,6 +42,7 @@ body {
 h1,
 h2,
 h3,
+h4,
 p,
 figure {
   margin: 0;
@@ -224,7 +225,8 @@ h3 {
   font-size: 14px;
 }
 .project,
-.role {
+#education .role,
+.employer {
   display: grid;
   align-items: center;
   gap: 21px;
@@ -239,17 +241,14 @@ h3 {
   height: 19px;
   color: var(--muted);
 }
-.icon {
-  width: 48px;
-  height: 48px;
-  padding: 11px;
-  background: var(--wash);
-  color: var(--accent);
+.thumbnail {
+  display: block;
+  width: 100px;
+  height: auto;
   border-radius: 12px;
-}
-.project:hover .icon {
-  background: var(--accent);
-  color: var(--bg);
+  background: var(--wash);
+  stroke: #233d3a;
+  stroke-width: 2;
 }
 .project:hover .arrow {
   color: var(--accent);
@@ -271,17 +270,73 @@ section > h2 {
   margin-bottom: 18px;
 }
 .role {
+  display: grid;
+  align-items: baseline;
   grid-template-columns: 1fr auto;
-  row-gap: 0;
+  gap: 0 18px;
 }
 .role p {
   grid-column: 1/-1;
 }
-.role h3 span {
-  font-weight: 500;
-  color: var(--text);
+.employer {
+  gap: 12px;
+}
+.roles,
+.certificates {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.role h4 {
+  font-weight: 650;
   font-size: 16px;
-  margin-left: 12px;
+}
+.roles .role:not(:only-child) {
+  position: relative;
+  padding-left: 23px;
+}
+.roles .role:not(:last-child) {
+  padding-bottom: 20px;
+}
+.roles .role:not(:only-child)::before {
+  content: "";
+  position: absolute;
+  left: 1px;
+  top: 9px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.roles .role:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 21px;
+  bottom: -5px;
+  width: 2px;
+  background: var(--border);
+}
+.certificates {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  padding: 24px 0;
+  border-top: 1px solid var(--border);
+}
+.certificates li {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-weight: 650;
+}
+.certificates li::before {
+  content: "";
+  flex: 0 0 8px;
+  height: 8px;
+  margin: 0 11px 10px 0;
+  background: #f35325;
+  box-shadow: 10px 0 #81bc06, 0 10px #05a6f0, 10px 10px #ffba08;
 }
 .intro p a {
   color: var(--accent);
@@ -386,10 +441,8 @@ footer {
     width: 16px;
     margin-top: 3px;
   }
-  .icon {
-    width: 35px;
-    height: 35px;
-    padding: 7px;
+  .thumbnail {
+    width: 60px;
     border-radius: 9px;
   }
   .project p {
@@ -398,14 +451,16 @@ footer {
   section p {
     font-size: 15px;
   }
-  .role {
+  .role,
+  #education .role,
+  .certificates {
     grid-template-columns: 1fr;
-    gap: 5px;
-    padding: 18px 0;
   }
-  .role h3 span {
-    display: block;
-    margin: 4px 0 0;
+  .role {
+    gap: 4px;
+  }
+  .employer, #education .role {
+    padding: 18px 0;
   }
   .dates {
     text-align: left;

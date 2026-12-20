@@ -5,7 +5,7 @@
   </div>
   {% for project in site.data.projects %}
     <a class="project" href="https://github.com/{{ site.data.socials.github_username }}/{{ project.repo }}">
-      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="{{ '/assets/img/icons.svg' | relative_url }}#{{ project.icon }}"/></svg>
+      {% include thumbnail.liquid icon=project.icon %}
       <div><h3>{{ project.name }}</h3><p>{{ project.description }}</p></div>
       <span class="tools">{{ project.tools }}</span>
       {% include arrow.liquid %}

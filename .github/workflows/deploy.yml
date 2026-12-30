@@ -2,7 +2,14 @@ name: Publish portfolio
 on:
   push:
     branches: [master]
+  schedule:
+    - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
+    inputs:
+      force:
+        description: Rebuild even if the published versions match
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -14,23 +21,43 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      publish: ${{ steps.sync.outputs.publish }}
     steps:
       - uses: actions/checkout@v7
         with:
+          ref: master
           persist-credentials: false
+      - name: Test README sync logic
+        if: github.event_name == 'push'
+        run: bash test/readme-sync.sh
+      - name: Check public project READMEs
+        id: sync
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FORCE_BUILD: ${{ inputs.force }}
+        run: bash script/sync-readmes --ci
       - uses: ruby/setup-ruby@v1
+        if: steps.sync.outputs.publish == 'true'
         with:
           ruby-version: '3.3'
           bundler-cache: true
-      - run: bundle exec jekyll build --trace
+      - name: Build and check project pages
+        if: steps.sync.outputs.publish == 'true'
         env:
           JEKYLL_ENV: production
-      - run: bundle exec ruby test/projects.rb
+        run: |
+          bundle exec jekyll build --trace
+          bundle exec ruby test/projects.rb
+          cmp assets/readme-versions.json _site/assets/readme-versions.json
       - uses: actions/upload-pages-artifact@v5
+        if: steps.sync.outputs.publish == 'true'
         with:
           path: _site
   publish:
     needs: build
+    if: needs.build.outputs.publish == 'true'
     runs-on: ubuntu-latest
     permissions:
       pages: write

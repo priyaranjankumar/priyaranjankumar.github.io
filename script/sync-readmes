@@ -1,32 +1,89 @@
 #!/usr/bin/env bash
-# Refresh local snapshots for review. This script never pushes or deploys.
+# Local imports use the maintainer's gh session. CI reads only public repositories
+# using its temporary, read-only GITHUB_TOKEN and never pushes a commit.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
 owner=priyaranjankumar
-gh auth status --active --hostname github.com 2>&1 | grep -A1 "Logged in to github.com account $owner " | grep -q "Active account: true"
-[[ "$(gh api user --jq .login)" == "$owner" ]] || { echo "Select the $owner account first." >&2; exit 1; }
+ci=false
+if [[ ${1:-} == --ci ]]; then
+  [[ ${GITHUB_ACTIONS:-} == true && ${GITHUB_REPOSITORY:-} == "$owner/$owner.github.io" ]]
+  ci=true
+  shift
+  (( $# == 0 )) || exit 1
+else
+  gh auth status --active --hostname github.com 2>&1 | grep -A1 "Logged in to github.com account $owner " | grep -q "Active account: true"
+  [[ "$(gh api user --jq .login)" == "$owner" ]] || { echo "Select the $owner account first." >&2; exit 1; }
+fi
 
 if (( $# == 0 )); then
   mapfile -t repos < <(awk '$1 == "repo:" {print $2}' _data/projects.yml)
 else
   repos=("$@")
 fi
+(( ${#repos[@]} > 0 )) || exit 1
 
+# Stage the complete set first. A failed download must not publish a partial site.
+tmp=$(mktemp -d)
+trap 'rm -rf -- "$tmp"' EXIT
 for repo in "${repos[@]}"; do
   [[ "$repo" =~ ^[a-zA-Z0-9_.-]+$ ]] && grep -Fxq "  repo: $repo" _data/projects.yml || {
     echo "Unknown project: $repo" >&2
     exit 1
   }
-  [[ "$(gh api "repos/$owner/$repo" --jq .visibility)" == public ]] || exit 1
-  target="_readmes/$repo.md"
-  if [[ -f "$target" ]] && ! git diff --quiet HEAD -- "$target"; then
-    echo "Skipping $repo because the local README has edits." >&2
-    continue
+  if ! $ci && ! git diff --quiet HEAD -- "_readmes/$repo.md" "_readmes/original/$repo.md"; then
+    echo "Local edits in _readmes/$repo.md. Save them before refreshing." >&2
+    exit 1
   fi
-  gh api "repos/$owner/$repo/readme" -H 'Accept: application/vnd.github.raw+json' |
-    sed 's/[[:blank:]]*$//' > "$target.tmp"
-  test -s "$target.tmp"
-  mv "$target.tmp" "$target"
-  echo "Updated $target"
+  gh api "repos/$owner/$repo" |
+    jq -e --arg name "$owner/$repo" '.visibility == "public" and .full_name == $name' >/dev/null || {
+      echo "Cannot verify public repository $owner/$repo." >&2
+      exit 1
+    }
+  # The readme endpoint follows each repository's default branch.
+  gh api "repos/$owner/$repo/readme" > "$tmp/response"
+  jq -er 'select(.encoding == "base64" and .type == "file") | .content' "$tmp/response" |
+    base64 --decode | sed 's/[[:blank:]]*$//' > "$tmp/source"
+  grep -q '[^[:space:]]' "$tmp/source" || { echo "Empty README for $repo." >&2; exit 1; }
+  jq -er --arg repo "$repo" '{repo: $repo, sha: .sha}' "$tmp/response" >> "$tmp/versions"
+
+  # Preserve independent portfolio edits. If both sides edit the same lines,
+  # prefer the version the project maintainer just published.
+  base="_readmes/original/$repo.md"
+  if [[ -f "$base" ]]; then
+    cp "$tmp/source" "$tmp/$repo.original"
+    git merge-file -p --theirs "_readmes/$repo.md" "$base" "$tmp/source" > "$tmp/$repo.md"
+  else
+    cp "$tmp/source" "$tmp/$repo.md"
+  fi
 done
+
+if $ci; then
+  # Compare with the last successful deployment. A failed build leaves the old
+  # manifest live so the next check retries, including after a README revert.
+  jq -sS --arg commit "$(git rev-parse HEAD)" \
+    '{portfolio: $commit, readmes: (map({key: .repo, value: .sha}) | from_entries)}' \
+    "$tmp/versions" > assets/readme-versions.json
+  if [[ "$GITHUB_EVENT_NAME" != push && ${FORCE_BUILD:-false} != true ]] &&
+      curl --silent --show-error --fail --max-time 20 --retry 2 \
+        "https://$owner.github.io/assets/readme-versions.json?run=$GITHUB_RUN_ID" -o "$tmp/live" &&
+      cmp -s assets/readme-versions.json "$tmp/live"; then
+    echo "Portfolio and README versions match the live site. Skipping deployment."
+    echo "publish=false" >> "$GITHUB_OUTPUT"
+    exit 0
+  fi
+fi
+
+for repo in "${repos[@]}"; do
+  target="_readmes/$repo.md"
+  if ! $ci && [[ -f "$tmp/$repo.original" ]]; then
+    cp "$tmp/$repo.original" "_readmes/original/$repo.md"
+  fi
+  if ! cmp -s "$tmp/$repo.md" "$target"; then
+    cp "$tmp/$repo.md" "$target"
+    echo "Refreshed $repo"
+  fi
+done
+if $ci; then
+  echo "publish=true" >> "$GITHUB_OUTPUT"
+fi

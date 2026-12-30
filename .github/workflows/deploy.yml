@@ -25,6 +25,7 @@ jobs:
       - run: bundle exec jekyll build --trace
         env:
           JEKYLL_ENV: production
+      - run: bundle exec ruby test/projects.rb
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site

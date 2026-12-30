@@ -1,0 +1,37 @@
+---
+layout: default
+---
+<article class="project-page" id="top">
+  <a class="back-link" href="{{ '/projects/' | relative_url }}"><span aria-hidden="true">←</span> All projects</a>
+  <header class="project-header">
+    {% include thumbnail.liquid icon=page.project.icon %}
+    <div>
+      <h1>{{ page.title }}</h1>
+      <p>{{ page.description }}</p>
+      <div class="project-meta">
+        <span class="tools">{{ page.project.tools }}</span>
+        <a href="{{ page.github }}">View on GitHub {% include arrow.liquid %}</a>
+      </div>
+    </div>
+  </header>
+  <div class="documentation">
+    <aside aria-label="Page contents">
+      <details open>
+        <summary>On this page</summary>
+        {% for item in page.sections %}
+          <a href="#{{ item.id }}">{{ item.title | escape }}</a>
+        {% endfor %}
+      </details>
+    </aside>
+    <div class="readme">
+      {% if page.project.preview %}
+        <a href="{{ page.project.preview | relative_url }}"><img width="1280" height="640" src="{{ page.project.preview | relative_url }}" alt="{{ page.title }} preview"></a>
+      {% endif %}
+      {{ page.readme }}
+    </div>
+  </div>
+  <div class="project-end">
+    <a href="#top">Back to top ↑</a>
+    <a href="{{ '/projects/' | append: page.next_project.slug | append: '/' | relative_url }}">{{ page.next_project.name }} →</a>
+  </div>
+</article>

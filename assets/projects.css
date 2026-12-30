@@ -1,0 +1,320 @@
+.top [aria-current],
+.project-page a,
+.project-index .section-heading a {
+  color: var(--accent);
+}
+.project-index,
+.project-page {
+  padding-top: 44px;
+}
+.project-index .section-heading {
+  margin-bottom: 32px;
+}
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 44px 32px;
+}
+.project-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.tile-art {
+  background: var(--wash);
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  margin-bottom: 8px;
+}
+.tile-art .thumbnail {
+  width: 148px;
+}
+.tile-title,
+.project-meta,
+.project-header,
+.project-end,
+.project-page a:not(.readme a, aside a) {
+  display: flex;
+  align-items: center;
+}
+.tile-title, .project-end {
+  justify-content: space-between;
+  gap: 20px;
+}
+.tile-title h2 {
+  font-size: 23px;
+}
+.tile-title span {
+  color: var(--accent);
+  font-size: 24px;
+  line-height: 1;
+}
+.project-tile .tools {
+  margin-top: auto;
+  padding-top: 6px;
+  text-align: left;
+}
+.project-page a:not(.readme a, aside a) {
+  gap: 6px;
+  width: fit-content;
+  font-weight: 700;
+  font-size: 15px;
+}
+.project-page a:hover,
+.project-index .section-heading a:hover,
+.project-tile:hover h2 {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.back-link span {
+  font-size: 20px;
+}
+.project-header {
+  gap: 36px;
+  padding: 32px 0 38px;
+  border-bottom: 1px solid var(--border);
+}
+.project-header .thumbnail {
+  flex-shrink: 0;
+  width: 162px;
+}
+.project-header h1 {
+  font-size: clamp(32px, 4.3vw, 46px);
+  letter-spacing: -.05em;
+}
+.project-header p {
+  max-width: 62ch;
+  font-size: 17px;
+  margin: 12px 0 18px;
+}
+.project-meta {
+  flex-wrap: wrap;
+  gap: 12px 24px;
+}
+.project-meta .tools {
+  text-align: left;
+}
+.project-meta a {
+  padding-left: 24px;
+  border-left: 1px solid var(--border);
+}
+.documentation {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 215px;
+  column-gap: 54px;
+  padding: 36px 0 44px;
+}
+.documentation aside {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: start;
+  position: sticky;
+  top: 30px;
+  max-height: calc(100vh - 60px);
+  overflow-y: auto;
+  font-size: 14px;
+  padding-left: 20px;
+  border-left: 1px solid var(--border);
+}
+.documentation summary {
+  cursor: pointer;
+  font-weight: 750;
+}
+.documentation aside a {
+  display: block;
+  margin-top: 10px;
+  color: var(--muted);
+  font-weight: 600;
+}
+.documentation aside a:hover {
+  color: var(--accent);
+}
+.readme {
+  grid-column: 1;
+  min-width: 0;
+  color: var(--text);
+  line-height: 1.78;
+  overflow-wrap: anywhere;
+}
+.readme img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+.readme :is(h2, h3, h4, strong, summary, th) {
+  color: var(--ink);
+}
+.readme :is(h2, h3, h4) {
+  scroll-margin-top: 24px;
+  margin: 1.4em 0 .5em;
+}
+.readme h2:not(:first-child) {
+  border-top: 1px solid var(--border);
+  padding-top: 28px;
+}
+.readme h2:target {
+  color: var(--accent);
+}
+.readme :first-child {
+  margin-top: 0;
+}
+.readme p {
+  margin-bottom: 1em;
+}
+.readme a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.readme :is(ol, ul) {
+  padding-left: 1.4em;
+}
+.readme li {
+  padding-left: .25em;
+  margin-bottom: .6em;
+}
+.readme li::marker {
+  color: var(--accent);
+  font-weight: 700;
+}
+.readme code {
+  font: .88em/1.65 Plex, monospace;
+  padding: .1em .3em;
+  color: var(--ink);
+  background: var(--wash);
+  border-radius: 4px;
+}
+.readme pre {
+  margin: 16px 0 24px;
+  padding: 18px 20px;
+  border-radius: 10px;
+  background: #172e2c;
+  color: #e1f9eb;
+  overflow-x: auto;
+  line-height: 1.55;
+  tab-size: 2;
+}
+.readme pre code {
+  color: inherit;
+  background: transparent;
+  padding: 0;
+}
+.readme blockquote {
+  margin: 20px 0;
+  padding: 14px 20px;
+  background: var(--wash);
+  border-left: 3px solid var(--accent);
+}
+.readme blockquote p:last-child {
+  margin-bottom: 0;
+}
+.readme details {
+  margin: 16px 0;
+  padding: 14px 18px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+.readme details[open] > summary {
+  margin-bottom: 16px;
+}
+.table-scroll {
+  margin: 18px 0 24px;
+  overflow-x: auto;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+.readme table {
+  border-collapse: collapse;
+  text-align: left;
+  width: 100%;
+  font-size: 15px;
+  overflow-wrap: normal;
+}
+.readme th {
+  background: var(--wash);
+}
+.readme :is(td, th) {
+  padding: 12px 14px;
+  vertical-align: top;
+  line-height: 1.5;
+}
+.readme td {
+  border-top: 1px solid var(--border);
+}
+.readme td:first-child {
+  min-width: 9em;
+}
+.project-end {
+  border-top: 1px solid var(--border);
+  padding-top: 28px;
+}
+.project-end a:last-child {
+  text-align: end;
+}
+@media (max-width: 840px) {
+  .documentation {
+    display: block;
+    padding-top: 24px;
+  }
+  .documentation aside {
+    position: static;
+    max-height: none;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-bottom: 26px;
+  }
+  .project-header .thumbnail {
+    width: 120px;
+  }
+}
+@media (max-width: 710px) {
+  .project-page,
+  .project-index {
+    padding-top: 26px;
+  }
+  .project-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .tile-title h2 {
+    font-size: 21px;
+  }
+  .tile-art .thumbnail {
+    width: 118px;
+  }
+  .project-header {
+    display: block;
+    padding: 24px 0;
+  }
+  .project-header .thumbnail {
+    width: 88px;
+    margin-bottom: 16px;
+  }
+  .project-header p {
+    font-size: 16px;
+  }
+  .project-meta {
+    gap: 8px 14px;
+  }
+  .project-meta a {
+    padding-left: 14px;
+  }
+  .project-meta .tools {
+    font-size: 12px;
+  }
+  .project-page a:not(.readme a, aside a) {
+    font-size: 14px;
+  }
+  .readme {
+    font-size: 15.5px;
+  }
+  .readme pre {
+    padding: 14px;
+  }
+  .project-end a:first-child {
+    flex-shrink: 0;
+  }
+}

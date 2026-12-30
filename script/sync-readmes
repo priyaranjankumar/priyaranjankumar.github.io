@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# Refresh local snapshots for review. This script never pushes or deploys.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+owner=priyaranjankumar
+gh auth status --active --hostname github.com 2>&1 | grep -A1 "Logged in to github.com account $owner " | grep -q "Active account: true"
+[[ "$(gh api user --jq .login)" == "$owner" ]] || { echo "Select the $owner account first." >&2; exit 1; }
+
+if (( $# == 0 )); then
+  mapfile -t repos < <(awk '$1 == "repo:" {print $2}' _data/projects.yml)
+else
+  repos=("$@")
+fi
+
+for repo in "${repos[@]}"; do
+  [[ "$repo" =~ ^[a-zA-Z0-9_.-]+$ ]] && grep -Fxq "  repo: $repo" _data/projects.yml || {
+    echo "Unknown project: $repo" >&2
+    exit 1
+  }
+  [[ "$(gh api "repos/$owner/$repo" --jq .visibility)" == public ]] || exit 1
+  target="_readmes/$repo.md"
+  if [[ -f "$target" ]] && ! git diff --quiet HEAD -- "$target"; then
+    echo "Skipping $repo because the local README has edits." >&2
+    continue
+  fi
+  gh api "repos/$owner/$repo/readme" -H 'Accept: application/vnd.github.raw+json' |
+    sed 's/[[:blank:]]*$//' > "$target.tmp"
+  test -s "$target.tmp"
+  mv "$target.tmp" "$target"
+  echo "Updated $target"
+done

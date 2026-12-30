@@ -1,25 +1,34 @@
 - name: homelab-cli
   repo: homelab-cli
-  description: A command-line tool for checking storage, bind mounts and LXC container permissions on Proxmox.
-  tools: Bash, Proxmox
+  slug: homelab-cli
+  description: A command-line tool for checking storage, backups and LXC container permissions on Proxmox.
+  tools: Python, Proxmox
   icon: terminal
 - name: Download Gateway
   repo: DownloadGateway
-  description: A web interface for managing aria2 downloads and monitoring the VPN connection on a Linux host.
+  slug: download-gateway
+  description: A web dashboard and browser extensions for managing aria2 downloads on a Linux server.
   tools: FastAPI, React
   icon: download
+  preview: /assets/img/download-gateway.png
+  diagram:
+    src: /assets/img/download-gateway-architecture.svg
+    alt: The dashboard and extensions call FastAPI, which manages SQLite, scheduling and aria2 downloads. Select the diagram to enlarge it.
 - name: Dynamic Workspace Launcher
   repo: dynamic-workspace-launcher
+  slug: dynamic-workspace-launcher
   description: A GNOME Shell extension that opens each new application in its own workspace.
   tools: JavaScript, GNOME
   icon: workspaces
 - name: Touchégg configuration
   repo: touchegg.conf
+  slug: touchegg
   description: I swipe left or right with three fingers to tile windows and with four to switch desktops.
   tools: XML, Linux
   icon: touchpad
 - name: m920q-fanctl
   repo: m920q-fanctl
+  slug: m920q-fanctl
   description: A Linux command-line tool for checking and adjusting the fan speed on a Lenovo ThinkCentre M920q.
   tools: C, Linux
   icon: fan

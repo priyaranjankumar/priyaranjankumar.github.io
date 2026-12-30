@@ -1,0 +1,25 @@
+---
+layout: default
+title: Projects
+description: Linux utilities, homelab tools and desktop projects by Priya Ranjan Kumar.
+permalink: /projects/
+---
+<div class="project-index">
+  <div class="section-heading">
+    <h1>Projects</h1>
+    <a href="https://github.com/{{ site.data.socials.github_username }}?tab=repositories">All repositories {% include arrow.liquid %}</a>
+  </div>
+  <div class="project-grid">
+    {% for project in site.data.projects %}
+      <a href="{{ '/projects/' | append: project.slug | append: '/' | relative_url }}" class="project-tile">
+        <div class="tile-art">{% include thumbnail.liquid icon=project.icon %}</div>
+        <div class="tile-title">
+          <h2>{{ project.name }}</h2>
+          <span aria-hidden="true">→</span>
+        </div>
+        <p>{{ project.description }}</p>
+        <span class="tools">{{ project.tools }}</span>
+      </a>
+    {% endfor %}
+  </div>
+</div>

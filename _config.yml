@@ -13,7 +13,7 @@ plugins:
   - al_folio_core
   - jekyll-socials
 include: [_pages]
-exclude: [README.md, LICENSE, Gemfile, Gemfile.lock, vendor]
+exclude: [README.md, LICENSE, Gemfile, Gemfile.lock, vendor, script, test]
 max_width: 1000px
 al_folio:
   api_version: 1

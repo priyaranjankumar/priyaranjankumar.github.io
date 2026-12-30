@@ -16,3 +16,21 @@ bundle exec jekyll serve
 Open [localhost:4000](http://localhost:4000/). GitHub Actions builds and publishes the site from the master branch.
 
 The upstream MIT license is included in [LICENSE](LICENSE). Font licenses are in [assets/fonts](assets/fonts).
+
+## Project pages
+
+The homepage and [project index](https://priyaranjankumar.github.io/projects/) share `_data/projects.yml`. Each entry maps a public repository to a stable URL under `/projects/<slug>/`. The Jekyll generator formats the local Markdown snapshot in `_readmes/<repo>.md` and creates section links at build time. Visitors can read the documentation without GitHub API requests.
+
+### Refreshing documentation
+
+Check the active account with `gh auth status`. From the portfolio checkout, use the GitHub CLI helper to refresh one project and inspect its changes.
+
+```sh
+bash script/sync-readmes homelab-cli
+git diff -- _readmes/homelab-cli.md
+bundle exec jekyll build
+```
+
+Omit the repository name to refresh all five. The helper only updates local Markdown. Review changes before committing, especially the edited Touchégg gesture table and GNOME extension installation instructions. The Download Gateway preview and architecture diagram are local images in `assets/img/`. Check them against any updated banner or Mermaid source. The site converts linked badges to text links and skips remote images.
+
+Run `bundle exec ruby test/projects.rb` after a build to check the generated pages. Publishing a commit to master deploys the reviewed snapshots through GitHub Pages.

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="455" viewBox="0 0 740 455" role="img" aria-labelledby="title description">
+  <title id="title">Download Gateway architecture</title>
+  <desc id="description">The dashboard and browser extensions talk to FastAPI. It manages SQLite, scheduling, routing, RSS and webhooks, and communicates with aria2 over JSON-RPC. aria2 writes files to the configured folders and can route downloads through WireGuard.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10Z" fill="#46786b"/>
+    </marker>
+  </defs>
+  <rect width="740" height="455" rx="14" fill="#edf5ef"/>
+  <g stroke="#46786b" stroke-width="2" fill="none" marker-end="url(#arrow)">
+    <path d="M180 76v62h109"/>
+    <path d="M560 76v62H451"/>
+    <path d="M309 172 129 268M370 172v96" marker-start="url(#arrow)"/>
+    <path d="M430 172 611 268"/>
+    <path d="M370 325v28H183v30M370 353h187v30"/>
+  </g>
+  <g stroke="#b6cfc5" stroke-width="1.5" fill="#fff">
+    <rect x="53" y="24" width="254" height="52" rx="9"/>
+    <rect x="433" y="24" width="254" height="52" rx="9"/>
+    <rect x="289" y="104" width="162" height="68" rx="10" fill="#183b34" stroke="#183b34"/>
+    <rect x="24" y="268" width="210" height="57" rx="9"/>
+    <rect x="289" y="268" width="162" height="57" rx="9" fill="#99e0c7" stroke="#73b9a3"/>
+    <rect x="506" y="268" width="210" height="57" rx="9"/>
+    <rect x="53" y="383" width="260" height="48" rx="9"/>
+    <rect x="427" y="383" width="260" height="48" rx="9"/>
+  </g>
+  <g fill="#19362e" font-family="Arial, sans-serif" font-size="16" font-weight="600" text-anchor="middle">
+    <text x="180" y="55">Web dashboard / PWA</text>
+    <text x="560" y="55">Chrome / Firefox extensions</text>
+    <text x="370" y="145" font-size="21" fill="#fff">FastAPI</text>
+    <text x="129" y="302">SQLite</text>
+    <text x="370" y="302">aria2</text>
+    <text x="611" y="292">Scheduler, routing,</text>
+    <text x="611" y="311">RSS and webhooks</text>
+    <text x="183" y="413">Download folders</text>
+    <text x="557" y="413">Network / optional WireGuard</text>
+    <g font-size="14" fill="#335c50" font-weight="400" style="paint-order:stroke;stroke:#edf5ef;stroke-width:7px;stroke-linejoin:round">
+      <text x="180" y="111">REST and WebSocket</text>
+      <text x="560" y="111">REST / API token</text>
+      <text x="193" y="215">Settings, schedules</text>
+      <text x="193" y="233">and history</text>
+      <text x="370" y="224">JSON-RPC / events</text>
+    </g>
+  </g>
+</svg>

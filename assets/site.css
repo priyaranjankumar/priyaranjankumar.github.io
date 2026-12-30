@@ -251,10 +251,14 @@ h3 {
   font-weight: 650;
 }
 .article-link .arrow,
-.project .arrow {
+.project-go {
   width: 19px;
   height: 19px;
   color: var(--muted);
+}
+.project-go {
+  font-size: 22px;
+  line-height: 0.8;
 }
 .thumbnail {
   display: block;
@@ -266,7 +270,7 @@ h3 {
   stroke-width: 2;
 }
 .article-link:hover .arrow,
-.project:hover .arrow {
+.project:hover .project-go {
   color: var(--accent);
 }
 section p {
@@ -399,7 +403,7 @@ footer {
     grid-column: 2;
     text-align: left;
   }
-  .project .arrow {
+  .project-go {
     grid-row: 1;
     grid-column: 3;
   }
@@ -470,7 +474,7 @@ footer {
     gap: 7px 12px;
     padding: 21px 0;
   }
-  .project .arrow {
+  .project-go {
     width: 16px;
     margin-top: 3px;
   }

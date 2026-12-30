@@ -11,7 +11,7 @@ mkdir assets sources
 cp _readmes/*.md sources/
 cp _readmes/original/*.md sources/
 export GITHUB_ACTIONS=true GITHUB_REPOSITORY=priyaranjankumar/priyaranjankumar.github.io
-export GITHUB_EVENT_NAME=schedule GITHUB_RUN_ID=1 GITHUB_OUTPUT="$tmp/output"
+export GITHUB_EVENT_NAME=schedule GITHUB_RUN_ID=1 GITHUB_OUTPUT="$tmp/output" GITHUB_ENV="$tmp/env"
 
 gh() {
   local repo=${2#repos/priyaranjankumar/}
@@ -54,6 +54,17 @@ check false
 cp _readmes/original/touchegg.conf.md sources/touchegg.conf.md
 check true
 diff -qr baseline _readmes
+
+# Each project publisher may read only the corresponding listed repository.
+export GITHUB_REPOSITORY=priyaranjankumar/touchegg.conf
+printf '\n## New gesture\n' >> sources/touchegg.conf.md
+bash script/sync-readmes --project
+grep -q 'New gesture' _readmes/touchegg.conf.md
+grep -q '| Gesture | Action |' _readmes/touchegg.conf.md
+jq -e '.readmes | keys == ["touchegg.conf"]' assets/readme-versions.json
+if GITHUB_REPOSITORY=other/touchegg.conf bash script/sync-readmes --project; then exit 1; fi
+if GITHUB_REPOSITORY=priyaranjankumar/unknown bash script/sync-readmes --project; then exit 1; fi
+export GITHUB_REPOSITORY=priyaranjankumar/priyaranjankumar.github.io
 
 # Refuse nonpublic sources, even when the token can read them.
 touch private

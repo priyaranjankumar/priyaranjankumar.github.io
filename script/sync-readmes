@@ -6,11 +6,18 @@ cd "$(dirname "$0")/.."
 
 owner=priyaranjankumar
 ci=false
+project=false
+started=$(date +%s)
 if [[ ${1:-} == --ci ]]; then
   [[ ${GITHUB_ACTIONS:-} == true && ${GITHUB_REPOSITORY:-} == "$owner/$owner.github.io" ]]
   ci=true
   shift
   (( $# == 0 )) || exit 1
+elif [[ ${1:-} == --project ]]; then
+  [[ $# == 1 && ${GITHUB_ACTIONS:-} == true && ${GITHUB_REPOSITORY:-} == "$owner/"* ]]
+  ci=true
+  project=true
+  set -- "${GITHUB_REPOSITORY#*/}"
 else
   gh auth status --active --hostname github.com 2>&1 | grep -A1 "Logged in to github.com account $owner " | grep -q "Active account: true"
   [[ "$(gh api user --jq .login)" == "$owner" ]] || { echo "Select the $owner account first." >&2; exit 1; }
@@ -59,12 +66,13 @@ for repo in "${repos[@]}"; do
 done
 
 if $ci; then
+  echo "README_FETCHED_AT=$started" >> "$GITHUB_ENV"
   # Compare with the last successful deployment. A failed build leaves the old
   # manifest live so the next check retries, including after a README revert.
   jq -sS --arg commit "$(git rev-parse HEAD)" \
     '{portfolio: $commit, readmes: (map({key: .repo, value: .sha}) | from_entries)}' \
     "$tmp/versions" > assets/readme-versions.json
-  if [[ "$GITHUB_EVENT_NAME" != push && ${FORCE_BUILD:-false} != true ]] &&
+  if ! $project && [[ "$GITHUB_EVENT_NAME" != push && ${FORCE_BUILD:-false} != true ]] &&
       curl --silent --show-error --fail --max-time 20 --retry 2 \
         "https://$owner.github.io/assets/readme-versions.json?run=$GITHUB_RUN_ID" -o "$tmp/live" &&
       cmp -s assets/readme-versions.json "$tmp/live"; then
@@ -84,6 +92,6 @@ for repo in "${repos[@]}"; do
     echo "Refreshed $repo"
   fi
 done
-if $ci; then
+if $ci && ! $project; then
   echo "publish=true" >> "$GITHUB_OUTPUT"
 fi

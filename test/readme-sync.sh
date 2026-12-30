@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Exercise the scheduled path without a GitHub account, API calls or a deployment.
+# Exercise the manual deployment path without a GitHub account, API calls or a deployment.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export GIT_DIR="$(git rev-parse --absolute-git-dir)"
@@ -11,7 +11,7 @@ mkdir assets sources
 cp _readmes/*.md sources/
 cp _readmes/original/*.md sources/
 export GITHUB_ACTIONS=true GITHUB_REPOSITORY=priyaranjankumar/priyaranjankumar.github.io
-export GITHUB_EVENT_NAME=schedule GITHUB_RUN_ID=1 GITHUB_OUTPUT="$tmp/output" GITHUB_ENV="$tmp/env"
+export GITHUB_EVENT_NAME=workflow_dispatch GITHUB_RUN_ID=1 GITHUB_OUTPUT="$tmp/output" GITHUB_ENV="$tmp/env"
 
 gh() {
   local repo=${2#repos/priyaranjankumar/}

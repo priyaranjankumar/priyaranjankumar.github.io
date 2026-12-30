@@ -20,6 +20,12 @@ urls.zip(projects).each do |url, project|
   doc = page(url)
   body = doc.at_css(".readme")
   raise "Missing README on #{url}" if !body || body.text.strip.empty?
+  if ENV["README_FETCHED_AT"]
+    live = body.at_css(".readme-body[data-repo]")
+    raise "Missing README publisher on #{url}" unless live && live["data-repo"] == project["repo"]
+    raise "Missing README version on #{url}" unless live["data-sha"].match?(/\A[0-9a-f]{40}\z/)
+    raise "Wrong snapshot time on #{url}" unless live["data-fetched"] == ENV["README_FETCHED_AT"]
+  end
   raise "Missing or duplicate title on #{url}" unless doc.css("h1").map(&:text) == [project["name"]]
   raise "Incorrect repository on #{url}" unless doc.at_css(".project-meta a")["href"].end_with?("/#{project['repo']}")
   raise "Unexpected active content" if body.at_css("script,iframe,object,form,style")

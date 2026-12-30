@@ -23,11 +23,13 @@ The homepage and [project index](https://priyaranjankumar.github.io/projects/) s
 
 ### Automatic updates
 
-[Publish portfolio](https://github.com/priyaranjankumar/priyaranjankumar.github.io/actions/workflows/deploy.yml) checks the default branch of each listed project at minutes 07, 22, 37 and 52 of every hour. GitHub may delay runs or disable scheduled workflows after 60 days of repository inactivity. See [GitHub’s schedule documentation](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule).
+A push that changes `README.md` on a project's default branch runs that repository's `.github/workflows/portfolio-readme.yml`. The [shared workflow](.github/workflows/render-readme.yml) reads just that public README, applies the same formatting as the portfolio and publishes `/<repository>/readme.json` using the project's own GitHub Pages deployment. Each run uses GitHub's temporary permissions. There is no shared secret or scheduled job.
 
-The workflow reads public READMEs with its short-lived GitHub token. It compares the README versions and the portfolio commit with the [live manifest](https://priyaranjankumar.github.io/assets/readme-versions.json). When the versions match it skips the build and deployment. A push to master always rebuilds. To check immediately, run `gh workflow run deploy.yml`. To force a rebuild, run `gh workflow run deploy.yml -f force=true`.
+When someone opens a project page, [projects.js](assets/projects.js) requests that project's file once. A newer README replaces the body and table of contents together. GitHub Pages caching can delay updates. Without JavaScript, or if the request fails, the page still shows the copy from the last portfolio build.
 
-Actions refreshes Markdown only in its temporary checkout. It never pushes commits or writes to project repositories. A failed download, private repository, invalid build or failed test leaves the last published site in place. Check the workflow log if a page falls behind.
+[Publish portfolio](https://github.com/priyaranjankumar/priyaranjankumar.github.io/actions/workflows/deploy.yml) refreshes all five static copies on pushes to master. The [manifest](https://priyaranjankumar.github.io/assets/readme-versions.json) tracks those static copies only. To refresh them manually, run `gh workflow run deploy.yml` here. To republish just one project, run `gh workflow run portfolio-readme.yml` in that project's repository.
+
+For a new project, add its entry and snapshot here, enable GitHub Pages with GitHub Actions in the project repository, and copy the [project trigger](https://github.com/priyaranjankumar/homelab-cli/blob/master/.github/workflows/portfolio-readme.yml). Adjust the repository name and branch, then run the trigger once to publish the first copy.
 
 ### Local preview and editing
 

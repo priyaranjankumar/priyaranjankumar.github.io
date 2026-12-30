@@ -2,8 +2,6 @@ name: Publish portfolio
 on:
   push:
     branches: [master]
-  schedule:
-    - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
     inputs:
       force:

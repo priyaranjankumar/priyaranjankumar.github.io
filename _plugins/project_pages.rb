@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+require "json"
 require "kramdown-parser-gfm"
 require "sanitize"
 require "uri"
@@ -9,6 +10,9 @@ module Portfolio
     def generate(site)
       projects = site.data.fetch("projects")
       owner = site.data.fetch("socials").fetch("github_username")
+      if ENV["README_FETCHED_AT"]
+        versions = JSON.parse(File.read(site.in_source_dir("assets", "readme-versions.json"))).fetch("readmes")
+      end
       projects.each_with_index do |project, index|
         repo = project.fetch("repo")
         github = "https://github.com/#{owner}/#{repo}"
@@ -20,6 +24,10 @@ module Portfolio
           "description" => project.fetch("description"), "github" => github,
           "sections" => sections, "readme" => body, "next_project" => projects[(index + 1) % projects.size]
         )
+        if versions
+          page.data["readme_sha"] = versions.fetch(repo)
+          page.data["readme_fetched_at"] = Integer(ENV.fetch("README_FETCHED_AT"))
+        end
         site.pages << page
       end
     end

@@ -27,7 +27,10 @@ layout: default
       {% if page.project.preview %}
         <a href="{{ page.project.preview | relative_url }}"><img width="1280" height="640" src="{{ page.project.preview | relative_url }}" alt="{{ page.title }} preview"></a>
       {% endif %}
-      {{ page.readme }}
+      <div class="readme-body"{% if page.readme_sha %}
+        data-repo="{{ page.project.repo }}" data-sha="{{ page.readme_sha }}" data-fetched="{{ page.readme_fetched_at }}"{% endif %}>
+        {{ page.readme }}
+      </div>
     </div>
   </div>
   <div class="project-end">

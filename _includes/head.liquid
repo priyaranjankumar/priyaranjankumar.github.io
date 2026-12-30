@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 {% if page.url contains '/projects/' %}
   <link rel="stylesheet" href="{{ '/assets/projects.css' | relative_url }}?v={{ site.time | date: '%s' }}">
-  <script defer src="{{ '/assets/projects.js' | relative_url }}"></script>
+  <script defer src="{{ '/assets/projects.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 {% endif %}
 <script>
   try {
